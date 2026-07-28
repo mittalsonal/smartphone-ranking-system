@@ -2,10 +2,13 @@
 
 <p align="center">
 
+![GitHub Stars](https://img.shields.io/github/stars/Shivajain8449/smartphone-ranking-system?style=for-the-badge&logo=github)
+![GitHub Forks](https://img.shields.io/github/forks/Shivajain8449/smartphone-ranking-system?style=for-the-badge&logo=github)
+![Open Issues](https://img.shields.io/github/issues/Shivajain8449/smartphone-ranking-system?style=for-the-badge&logo=github)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Web_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![TOPSIS](https://img.shields.io/badge/Algorithm-TOPSIS-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![License](https://img.shields.io/github/license/Shivajain8449/smartphone-ranking-system?style=for-the-badge)
 ![GSSoC](https://img.shields.io/badge/GSSoC-Welcoming-orange?style=for-the-badge)
 
 </p>
