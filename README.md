@@ -186,7 +186,7 @@ Example:
 
 ## ⚙️ Configuration
 
-Feature weights are configured **live in the Streamlit sidebar** using sliders (Battery, Camera, Storage, Processor, RAM, Price) — they must sum to 1.00 before ranking runs. For the CLI script, default weights are set directly inside `smartphone_ranker.py` and can be edited there.
+Feature weights are configured **live in the Streamlit sidebar** using sliders (Battery, Camera, Storage, Processor, RAM, Price) — they must sum to 1.00 before ranking runs. For the CLI script, default weights are set directly inside `smartphone_ranker.py`: Battery `0.20`, Camera `0.20`, Storage `0.10`, Processor `0.20`, RAM `0.15`, and Price `0.15`. RAM is treated as a beneficial feature, while price is treated as non-beneficial.
 
 ---
 

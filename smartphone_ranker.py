@@ -140,7 +140,7 @@ class SmartphoneRanker:
         self.weighted_data = weighted
         return weighted
     
-    def calculate_topsis(self, features, beneficial=['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR'], 
+    def calculate_topsis(self, features, beneficial=['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR', 'RAM'],
                          non_beneficial=['PRICE']):
         """
         Calculate TOPSIS scores and ranks for the weighted dataset.
@@ -149,7 +149,7 @@ class SmartphoneRanker:
             features (list[str]): Feature column names included in the TOPSIS
                 distance calculation.
             beneficial (list[str], optional): Features where higher values are
-                preferred. Defaults to battery, camera, storage, and processor.
+                preferred. Defaults to battery, camera, storage, processor, and RAM.
             non_beneficial (list[str], optional): Features where lower values
                 are preferred. Defaults to price.
 
@@ -254,7 +254,7 @@ class SmartphoneRanker:
         
         # 2. Feature comparison radar chart
         ax2 = axes[0, 1]
-        features = ['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR']
+        features = ['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR', 'RAM']
         
         # Normalize features for radar chart
         normalized_features = result_df[features].copy()

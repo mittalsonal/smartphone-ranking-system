@@ -35,10 +35,10 @@ def features():
 def weights():
     return {
         'BATTERY':   0.20,
-        'CAMERA':    0.25,
-        'STORAGE':   0.15,
-        'PROCESSOR': 0.25,
-        'RAM':       0.10,
+        'CAMERA':    0.20,
+        'STORAGE':   0.10,
+        'PROCESSOR': 0.20,
+        'RAM':       0.15,
         'PRICE':     0.15
     }
 
@@ -135,6 +135,18 @@ class TestCalculateTopsis:
                                           non_beneficial=['PRICE'])
         assert 'RANK' in result.columns
         assert 'TOPSIS SCORE' in result.columns
+
+    def test_ram_is_beneficial_by_default(self, weights):
+        data = pd.DataFrame({
+            'SMARTPHONENAME': ['Low RAM', 'High RAM'],
+            'BATTERY': [4000, 4000], 'CAMERA': [48, 48], 'STORAGE': [128, 128],
+            'PROCESSOR': [2.5, 2.5], 'RAM': [4, 12], 'PRICE': [20000, 20000]
+        })
+        ranker = SmartphoneRanker(data)
+        ranker.normalize_data(['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR', 'RAM', 'PRICE'])
+        ranker.apply_weights(['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR', 'RAM', 'PRICE'], weights)
+        result = ranker.calculate_topsis(['BATTERY', 'CAMERA', 'STORAGE', 'PROCESSOR', 'RAM', 'PRICE'])
+        assert result.iloc[0]['SMARTPHONENAME'] == 'High RAM'
 
     def test_single_row_returns_rank_1(self, features, weights):
         single = pd.DataFrame({
